@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -25,15 +24,15 @@ public class LivroController {
     @GetMapping("/lista")
     public String listarLivros(Model model) {
         List<Livro> livros = livroService.readLivros();
-        model.addAttribute("ListaLivros", livros);
+        model.addAttribute("listaLivros", livros);
         return "livroLista";
     }
 
-    @GetMapping("/cadrasto")
+    @GetMapping("/cadastro")
     public String cadastroLivro(Model model) {
-        model.addAttribute("Livro",new Livro());
+        model.addAttribute("livro", new Livro());
         model.addAttribute("categoriaLista", Arrays.asList(Categoria.values()));
-        return "LivroCadastro";
+        return "livroCadastro";
     }
 
     @PostMapping("/cadastrar")
