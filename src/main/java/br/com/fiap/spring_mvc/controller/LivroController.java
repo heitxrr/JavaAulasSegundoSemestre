@@ -9,7 +9,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+<<<<<<< HEAD
 import org.springframework.web.bind.annotation.PathVariable;
+=======
+>>>>>>> fcd2d1d7a24e39eab34409c078db44c1d741e02c
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -43,6 +46,7 @@ public class LivroController {
             model.addAttribute("categoriaLista", Arrays.asList(Categoria.values()));
             return "livroCadastro";
         }
+<<<<<<< HEAD
         if (livro.getId() == null) {
             livroService.createLivro(livro);
         } else
@@ -67,3 +71,9 @@ public class LivroController {
         return listarLivros(model);
     }
 }
+=======
+        livroService.createLivro(livro);
+        return listarLivros(model);
+    }
+}
+>>>>>>> fcd2d1d7a24e39eab34409c078db44c1d741e02c
